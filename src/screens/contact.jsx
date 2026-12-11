@@ -14,7 +14,30 @@ export default function Contact() {
     e.preventDefault();
     setStatus("sending");
     try {
-      await emailjs.sendForm("service_288eg8a", "template_ugvt7gh", formRef.current, "LVp2M-1kr_2Jo9iAF");
+      const f = new FormData(formRef.current);
+      const first = f.get("from_name")?.trim() || "";
+      const last = f.get("last_name")?.trim() || "";
+      const name = `${first} ${last}`.trim();
+      const email = f.get("Email")?.trim() || "";
+      const message = f.get("message")?.trim() || "";
+      await emailjs.send(
+        "service_zelsjj5",
+        "template_v4m50gs",
+        {
+          // default "Contact Us" template variables
+          name,
+          email,
+          title: `Portfolio enquiry from ${name}`,
+          message,
+          time: new Date().toLocaleString(),
+          // legacy names, in case the template uses them
+          from_name: name,
+          last_name: last,
+          Email: email,
+          reply_to: email,
+        },
+        { publicKey: "LVp2M-1kr_2Jo9iAF" }
+      );
       setStatus("success");
       formRef.current.reset();
     } catch (err) {
