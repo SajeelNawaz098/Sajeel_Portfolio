@@ -1,99 +1,107 @@
-import Reveal from "../component/Reveal";
+import { HiArrowUpRight } from "react-icons/hi2";
 import SectionHeader from "../component/SectionHeader";
+import { FadeUp } from "../component/motion";
 
-const experiences = [
-  {
-    period: "2025 — Present",
-    role: "Frontend Developer → Full-Stack Developer",
-    company: "Leotech Solutions & Consultancy",
-    link: "https://leotechsolutions.org/",
-    summary:
-      "Joined as a frontend developer and grew into full-stack work over the first year, owning features from the database to deployment.",
-    points: [
-      "Build production UI with React and Tailwind CSS, and design and consume REST APIs with Node.js and Express.",
-      "Handle MySQL schema design, queries and data operations alongside frontend work.",
-      "Delivered full-stack work on HMS Care, POS Control Center & Inventory, the Sea Oil Trade DMCC ERP and the Health Care App.",
-      "Built and shipped Budget Planner to Google Play with React Native (Expo), Expo Router, NativeWind and EAS Build.",
-      "Worked with the team on UI/UX consistency using reusable component patterns.",
-    ],
-    stack: ["React", "Next.js", "React Native", "Expo", "Node.js", "Express", "MySQL"],
-  },
-];
+const job = {
+  period: "2025 — Now",
+  role: "Frontend Developer → Full-Stack Developer",
+  company: "Leotech Solutions & Consultancy",
+  link: "https://leotechsolutions.org/",
+  type: "Full-time · Lahore",
+  summary:
+    "Started as a frontend developer building responsive interfaces, then expanded into full-stack work across the frontend, backend and database.",
+  points: [
+    "Build responsive interfaces with React and Tailwind CSS, and develop and integrate REST APIs with Node.js and Express.",
+    "Work with MySQL schemas, queries and data operations.",
+    "Deliver features from UI implementation through API integration and data persistence.",
+    "Contributed to HMS Care, POS Control Center & Inventory, the Sea Oil Trade DMCC ERP and a healthcare web and mobile app.",
+    "Built Budget Planner, published on Google Play, with React Native (Expo), Expo Router, NativeWind and EAS Build.",
+    "Collaborate with the team on reusable components and UI/UX consistency across products.",
+  ],
+  stack: ["React", "Next.js", "React Native", "Expo", "Node.js", "Express", "MySQL"],
+};
 
 const education = [
-  {
-    period: "In progress",
-    title: "ADP Computer Science",
-    place: "Riphah International University",
-    note: "1st semester CGPA 3.47",
-  },
-  { period: "Completed", title: "Intermediate (ICS)", place: "KIPS College" },
-  { period: "Completed", title: "Matriculation", place: "Modern Public High School" },
+  { period: "In progress", title: "ADP Computer Science", place: "Riphah International University", note: "CGPA: 1st semester 3.47 · 2nd semester 3.30" },
+  { period: "Completed", title: "Intermediate (ICS)", place: "KIPS College", note: "771 marks" },
+  { period: "Completed", title: "Matriculation", place: "Modern Public High School", note: "801 marks" },
 ];
 
 export default function Experience() {
   return (
-    <section id="experience" className="bg-[#0B0B0B] border-t border-[#2A2A2A] font-body py-24 md:py-32">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <SectionHeader index="03" label="Experience" title="Where I’ve worked and studied." />
+    <section id="experience" className="bg-sand text-ink font-body py-20 md:py-28">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        <SectionHeader index="03" label="Experience" title={"Where I’ve\n*worked and studied.*"} />
 
-        <ol className="relative border-l border-[#2A2A2A] ml-1.5">
-          {experiences.map((e) => (
-            <Reveal as="li" variant="left" key={e.role + e.period} className="pl-8 md:pl-12 pb-4 relative">
-              <span
-                className="absolute -left-[6px] top-2 w-[11px] h-[11px] rounded-full bg-[#FF493D] ring-4 ring-[#0B0B0B]"
-                aria-hidden="true"
-              />
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10">
-                <div className="md:col-span-3">
-                  <p className="font-mono text-xs tracking-widest uppercase text-[#FF493D]">{e.period}</p>
-                </div>
-                <div className="md:col-span-9">
-                  <h3 className="text-2xl font-light tracking-tight text-[#F2EEE9]">{e.role}</h3>
-                  <a
-                    href={e.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-ring inline-block mt-1 text-[#A7A7A7] hover:text-[#FF493D] transition-colors"
-                  >
-                    {e.company}
-                  </a>
-                  <p className="text-[#A7A7A7] leading-7 mt-4 max-w-2xl">{e.summary}</p>
-                  <ul className="mt-5 space-y-3 max-w-2xl">
-                    {e.points.map((p) => (
-                      <li key={p} className="flex gap-3 text-sm leading-7 text-[#F2EEE9]/85">
-                        <span className="text-[#FF493D]" aria-hidden="true">—</span>
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="font-mono text-xs text-[#A7A7A7] tracking-wide mt-6">{e.stack.join("  ·  ")}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-32">
+              <FadeUp>
+                <p className="font-display font-semibold text-[clamp(1.9rem,3vw,2.6rem)] leading-none tracking-[-0.03em] whitespace-nowrap">
+                  {job.period}
+                </p>
+                <a
+                  href={job.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring draw-link group inline-flex items-center gap-1.5 mt-5 text-base font-semibold"
+                >
+                  {job.company}
+                  <HiArrowUpRight className="w-4 h-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </a>
+                <p className="font-body text-[11px] uppercase tracking-[0.18em] text-stone mt-2">{job.type}</p>
+              </FadeUp>
+            </div>
+          </div>
 
-        <Reveal className="mt-20">
-          <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#A7A7A7] mb-6">Education</p>
-          <ul className="border-t border-[#2A2A2A]">
-            {education.map((ed) => (
-              <li
+          <div className="lg:col-span-8">
+            <FadeUp>
+              <h3 className="font-display font-semibold text-2xl md:text-3xl leading-[1.15] tracking-[-0.02em]">{job.role}</h3>
+              <p className="text-[17px] leading-8 text-ink-soft mt-4 max-w-2xl">{job.summary}</p>
+            </FadeUp>
+
+            <ol className="mt-10 border-t border-ink/15">
+              {job.points.map((p, i) => (
+                <FadeUp as="li" key={p} delay={i * 0.05} y={16} className="grid grid-cols-12 gap-4 py-5 border-b border-ink/15">
+                  <span className="col-span-2 md:col-span-1 font-body text-xs text-rust pt-1">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="col-span-10 md:col-span-11 text-[15px] leading-7">{p}</p>
+                </FadeUp>
+              ))}
+            </ol>
+            <FadeUp>
+              <p className="mt-6 font-body text-xs text-ink-soft">{job.stack.join(" / ")}</p>
+            </FadeUp>
+          </div>
+        </div>
+
+        <div className="mt-20 md:mt-24">
+          <FadeUp className="flex items-end justify-between gap-6 mb-6">
+            <h3 className="font-display font-semibold text-2xl md:text-3xl tracking-[-0.02em]">Education</h3>
+          </FadeUp>
+          <ul className="border-t border-ink">
+            {education.map((ed, i) => (
+              <FadeUp
+                as="li"
                 key={ed.title}
-                className="grid grid-cols-1 md:grid-cols-12 gap-1 md:gap-10 py-5 border-b border-[#2A2A2A]"
+                delay={i * 0.06}
+                y={16}
+                className="group grid grid-cols-12 gap-x-4 gap-y-1 py-6 border-b border-ink/15 items-baseline"
               >
-                <span className="md:col-span-3 font-mono text-xs tracking-widest uppercase text-[#A7A7A7]">{ed.period}</span>
-                <div className="md:col-span-9">
-                  <p className="text-lg font-light text-[#F2EEE9]">{ed.title}</p>
-                  <p className="text-sm text-[#A7A7A7] mt-1">
-                    {ed.place}
-                    {ed.note ? ` · ${ed.note}` : ""}
-                  </p>
-                </div>
-              </li>
+                <span className="col-span-12 md:col-span-3 font-body text-[11px] uppercase tracking-[0.18em] text-stone">
+                  {i === 0 && <span className="inline-block w-1.5 h-1.5 rounded-full bg-flame mr-2 align-middle" aria-hidden="true" />}
+                  {ed.period}
+                </span>
+                <p className="col-span-12 md:col-span-5 font-display font-semibold text-xl tracking-[-0.015em] transition-colors group-hover:text-rust">
+                  {ed.title}
+                </p>
+                <p className="col-span-12 md:col-span-4 text-sm text-ink-soft md:text-right">
+                  {ed.place}
+                  {ed.note && <span className="block font-body text-[11px] text-stone mt-1">{ed.note}</span>}
+                </p>
+              </FadeUp>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

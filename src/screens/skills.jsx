@@ -1,11 +1,11 @@
 import {
-  SiReact, SiNextdotjs, SiNestjs, SiPrisma, SiTailwindcss, SiRedux, SiHtml5, SiJavascript, SiTypescript,
+  SiReact, SiNextdotjs, SiNestjs, SiTailwindcss, SiRedux, SiHtml5, SiJavascript, SiTypescript,
   SiExpo, SiNodedotjs, SiExpress, SiJsonwebtokens, SiMysql,
-  SiGit, SiGithub, SiPostman, SiFigma, SiPm2, SiVercel,
+  SiGit, SiGithub, SiPostman, SiFigma, SiVercel, SiPrisma,
 } from "react-icons/si";
-import { FaMobileAlt, FaDatabase, FaCode, FaServer, FaEnvelope } from "react-icons/fa";
-import Reveal from "../component/Reveal";
+import { FaMobileAlt, FaDatabase, FaCode, FaServer, FaEnvelope, FaLayerGroup, FaFileExcel, FaFilePdf } from "react-icons/fa";
 import SectionHeader from "../component/SectionHeader";
+import { FadeUp, Marquee } from "../component/motion";
 
 const groups = [
   {
@@ -17,56 +17,82 @@ const groups = [
   },
   {
     title: "Backend",
-    items: [
-      ["Node.js", SiNodedotjs], ["Express", SiExpress], ["NestJS", SiNestjs], ["REST APIs", FaServer], ["JWT auth", SiJsonwebtokens],
-    ],
-  },
-  {
-    title: "Databases",
-    items: [["MySQL", SiMysql], ["Schema design", FaDatabase], ["Transactional queries", FaDatabase]],
+    items: [["Node.js", SiNodedotjs], ["Express", SiExpress], ["NestJS", SiNestjs], ["REST APIs", FaServer], ["JWT auth", SiJsonwebtokens]],
   },
   {
     title: "Mobile",
-    items: [["React Native", FaMobileAlt], ["Expo", SiExpo], ["Expo Router", SiExpo], ["NativeWind", SiTailwindcss], ["Reanimated", FaMobileAlt]],
+    items: [["React Native", FaMobileAlt], ["Expo", SiExpo], ["Expo Router", SiExpo], ["NativeWind", SiTailwindcss], ["Reanimated", FaLayerGroup]],
   },
   {
-    title: "Tools & deployment",
+    title: "Databases",
+    items: [["MySQL", SiMysql], ["Prisma", SiPrisma], ["Schema design", FaDatabase], ["Transactional queries", FaDatabase]],
+  },
+  {
+    title: "Tools",
     items: [
-      ["Git", SiGit], ["GitHub", SiGithub], ["Postman", SiPostman], ["Figma", SiFigma], ["EmailJS", FaEnvelope],
-   ["Vercel", SiVercel], ["EAS Build", FaCode],
+      ["Git", SiGit], ["GitHub", SiGithub], ["Postman", SiPostman], ["Figma", SiFigma],
+      ["EmailJS", FaEnvelope], ["SheetJS", FaFileExcel], ["React PDF", FaFilePdf], ["Vercel", SiVercel], ["EAS Build", FaCode],
     ],
   },
 ];
 
+const rowOne = ["React", "Next.js", "Node.js", "Express", "MySQL", "TypeScript"];
+const rowTwo = ["React Native", "Expo", "Tailwind CSS", "NestJS", "REST APIs", "Redux"];
+
+function MarqueeRow({ words, muted }) {
+  return words.map((w) => (
+    <span key={w} className="flex items-center">
+      <span
+        className={`font-display font-semibold text-[clamp(1.5rem,2.8vw,2.5rem)] leading-[1.2] tracking-[-0.025em] px-[0.6em] ${
+          muted ? "text-ink/30" : "text-ink"
+        }`}
+      >
+        {w}
+      </span>
+      <span className="text-flame text-[clamp(0.8rem,1.2vw,1.05rem)]" aria-hidden="true">✺</span>
+    </span>
+  ));
+}
+
 export default function Skills() {
   return (
-    <section id="skills" className="bg-[#171717] border-t border-[#2A2A2A] font-body py-24 md:py-32">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <SectionHeader index="04" label="Skills" title="What I work with." />
+    <section id="skills" className="bg-paper text-ink font-body py-20 md:py-28 overflow-hidden">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        <SectionHeader index="04" label="Skills" title={"What I\n*work with.*"} />
+      </div>
 
-        <div className="border-t border-[#2A2A2A]">
-          {groups.map((g, i) => (
-            <Reveal
-              key={g.title}
-              delay={i * 50}
-              className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 py-6 border-b border-[#2A2A2A]"
-            >
-              <h3 className="md:col-span-3 font-mono text-xs uppercase tracking-widest text-[#A7A7A7] md:pt-2">
+      <div
+        className="py-6 md:py-8 border-y border-ink/10 space-y-2 md:space-y-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        aria-hidden="true"
+      >
+        <Marquee baseVelocity={-1.2}>
+          <MarqueeRow words={rowOne} />
+        </Marquee>
+        <Marquee baseVelocity={1.2}>
+          <MarqueeRow words={rowTwo} muted />
+        </Marquee>
+      </div>
+
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 mt-16">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-14">
+          {groups.map((g, gi) => (
+            <FadeUp key={g.title} delay={gi * 0.07}>
+              <h3 className="flex items-baseline justify-between border-b border-ink pb-3 font-body text-[11px] uppercase tracking-[0.2em]">
                 {g.title}
+                <span className="text-stone">({String(g.items.length).padStart(2, "0")})</span>
               </h3>
-              <ul className="md:col-span-9 flex flex-wrap gap-2.5">
-                {g.items.map(([name, Icon], itemIndex) => (
+              <ul>
+                {g.items.map(([name, Icon]) => (
                   <li
                     key={name}
-                    className="skill-chip inline-flex items-center gap-2 rounded-md border border-[#2A2A2A] bg-[#111111] px-3 py-2 text-sm text-[#F2EEE9]/90"
-                    style={{ "--chip-delay": `${Math.min(itemIndex, 6) * 38}ms` }}
+                    className="group flex items-center gap-3 py-3 border-b border-ink/10 text-[15px] transition-colors hover:text-rust"
                   >
-                    <Icon className="w-4 h-4 text-[#A7A7A7]" aria-hidden="true" />
-                    {name}
+                    <Icon className="w-4 h-4 text-stone transition-colors group-hover:text-rust" aria-hidden="true" />
+                    <span className="transition-transform duration-300 group-hover:translate-x-1">{name}</span>
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </FadeUp>
           ))}
         </div>
       </div>

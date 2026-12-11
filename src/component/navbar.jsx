@@ -4,10 +4,12 @@ import { HiUser, HiBriefcase, HiFolder } from "react-icons/hi2";
 import { BsGrid } from "react-icons/bs";
 import { FaLink, FaServicestack } from "react-icons/fa6";
 import logo from "../assets/logo.png";
+import darkLogo from "../assets/blacklogo.png";
+import { scrollToId } from "./smoothScroll";
 
-const Logo = ({ size = 40 }) => (
+const Logo = ({ dark }) => (
   <img
-    src={logo}
+    src={dark ? darkLogo : logo}
     alt="Logo"
     className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10"
     style={{ objectFit: "contain" }}
@@ -18,6 +20,8 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
   const isClickScrolling = useRef(false);
   const [ready, setReady]       = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Past the hero the page turns light, so the bar switches to frosted light glass with dark icons.
+  const [pastHero, setPastHero] = useState(false);
   const [hoveredId, setHoveredId] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -37,7 +41,10 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
   }, []);
 
   useEffect(() => {
-    const handle = () => setScrolled(window.scrollY > 40);
+    const handle = () => {
+      setScrolled(window.scrollY > 40);
+      setPastHero(window.scrollY > window.innerHeight - 70);
+    };
     window.addEventListener("scroll", handle, { passive: true });
     return () => window.removeEventListener("scroll", handle);
   }, []);
@@ -65,9 +72,8 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
     isClickScrolling.current = true;
     setActiveNav(id);
     setMenuOpen(false);
-    const section = document.getElementById(id);
-    if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
-    setTimeout(() => { isClickScrolling.current = false; }, 800);
+    scrollToId(id);
+    setTimeout(() => { isClickScrolling.current = false; }, 1500);
   };
 
   const navItems = [
@@ -128,6 +134,9 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
           animation: activePop 0.35s cubic-bezier(.22,.68,0,1.2) forwards;
           box-shadow: 0 2px 14px rgba(255,73,61,0.45);
         }
+        .nav-btn.is-active.on-hero {
+          box-shadow: 0 4px 16px rgba(40,8,0,0.35), 0 0 0 4px rgba(255,255,255,0.14);
+        }
 
         .nav-tooltip {
           position: absolute;
@@ -143,10 +152,21 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
           white-space: nowrap;
           pointer-events: none;
           animation: tooltipFade 0.2s ease forwards;
-           font-family: monospace;
+          font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
           border: 1px solid rgba(255,255,255,0.1);
           z-index: 100;
         }
+
+        .glass-light {
+          background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,250,245,0.84));
+          -webkit-backdrop-filter: blur(24px) saturate(1.8);
+          backdrop-filter: blur(24px) saturate(1.8);
+          border: 1px solid rgba(255,255,255,0.75);
+          box-shadow: 0 10px 30px -12px rgba(42,27,23,0.28), 0 1px 2px rgba(42,27,23,0.06),
+                      inset 0 1px 0 rgba(255,255,255,0.9);
+        }
+        .nav-divider.on-light { background: rgba(42,27,23,0.12); }
+        .time-dot.on-light { background: #2EAD5B; }
 
         .nav-divider {
           width: 1px; height: 18px;
@@ -202,10 +222,11 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
                 transition: fromLeft.transition + ", filter 0.3s",
                 cursor: "pointer",
               }}
+              className={`rounded-full transition-[background-color,padding,box-shadow] duration-300 ${pastHero ? "glass-light p-2" : ""}`}
               onMouseEnter={e => e.currentTarget.style.filter = "drop-shadow(0 0 16px rgba(255,255,255,0.28))"}
               onMouseLeave={e => e.currentTarget.style.filter = "drop-shadow(0 0 8px rgba(255,255,255,0.1))"}
             >
-              <Logo />
+              <Logo dark={pastHero} />
             </div>
           </div>
 
@@ -213,15 +234,15 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
             <nav
               style={{
                 ...fromTop,
-                background: scrolled ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.10)",
-                boxShadow:  scrolled ? "0 4px 24px rgba(0,0,0,0.28)" : "0 2px 12px rgba(0,0,0,0.15)",
+                background: pastHero ? undefined : scrolled ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.10)",
+                boxShadow:  pastHero ? undefined : scrolled ? "0 4px 24px rgba(0,0,0,0.28)" : "0 2px 12px rgba(0,0,0,0.15)",
                 transition: fromTop.transition
                   + ", padding 0.35s cubic-bezier(.22,.68,0,1.2)"
                   + ", gap 0.35s cubic-bezier(.22,.68,0,1.2)"
                   + ", background 0.3s ease"
                   + ", box-shadow 0.3s ease",
               }}
-              className={`flex items-center justify-center backdrop-blur-md border border-white/20 rounded-full max-w-full
+              className={`flex items-center justify-center rounded-full max-w-full ${pastHero ? "glass-light" : "backdrop-blur-md border border-white/20"}
                 ${scrolled ? "px-2.5 py-1.5 gap-1 md:px-2.5 md:py-1.5 md:gap-1"
                            : "px-3 py-2 gap-1 md:px-3 md:py-2"}`}
             >
@@ -239,8 +260,12 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
                       aria-current={isActive ? "true" : undefined}
                       className={`nav-btn w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
                         isActive
-                          ? "is-active bg-[#FF493D] text-white"
-                          : "text-white/70 hover:text-white hover:bg-white/10"
+                          ? pastHero
+                            ? "is-active bg-[#FF493D] text-white"
+                            : "is-active on-hero bg-white text-[#FF493D]"
+                          : pastHero
+                            ? "text-[#5E4B44] hover:text-[#2A1B17] hover:bg-[#2A1B17]/[0.06]"
+                            : "text-white/70 hover:text-white hover:bg-white/10"
                       }`}
                     >
                       <item.Icon className="w-[18px] h-[18px] md:w-5 md:h-5" />
@@ -251,7 +276,7 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
 
                     {idx < navItems.length - 1 && (
                       <div
-                        className="nav-divider"
+                        className={`nav-divider${pastHero ? " on-light" : ""}`}
                         style={{ opacity: scrolled ? 0 : 1, width: scrolled ? 0 : 1 }}
                       />
                     )}
@@ -265,20 +290,20 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
           <div className="sm:hidden" />
 
           <div className="flex justify-end items-center gap-2">
-            <p style={fromRight} className="hidden md:block text-white/70 text-xs lg:text-sm font-mono whitespace-nowrap">
+            <p style={fromRight} className={`hidden md:block text-xs lg:text-sm font-body whitespace-nowrap rounded-full transition-colors duration-300 ${pastHero ? "glass-light text-[#2A1B17] font-medium px-4 py-2.5" : "text-white/70"}`}>
               Lahore, Pakistan &nbsp; {time}
-              <span className="time-dot" />
+              <span className={`time-dot${pastHero ? " on-light" : ""}`} />
             </p>
-            <p style={fromRight} className="hidden sm:block md:hidden text-white/70 text-[11px] font-mono whitespace-nowrap">
+            <p style={fromRight} className={`hidden sm:block md:hidden text-[11px] font-body whitespace-nowrap rounded-full transition-colors duration-300 ${pastHero ? "glass-light text-[#2A1B17] font-medium px-3 py-1.5" : "text-white/70"}`}>
               {time}
-              <span className="time-dot" />
+              <span className={`time-dot${pastHero ? " on-light" : ""}`} />
             </p>
 
             <button
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               style={fromRight}
-              className="hamburger-btn sm:hidden w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md border border-white/20 text-white/80"
+              className={`hamburger-btn sm:hidden w-10 h-10 rounded-full flex items-center justify-center ${pastHero ? "glass-light text-[#2A1B17]" : "backdrop-blur-md border border-white/20 text-white/80"}`}
             >
               {menuOpen ? <HiX className="w-5 h-5" /> : <HiMenu className="w-5 h-5" />}
             </button>
@@ -297,7 +322,7 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`mobile-menu-item w-full flex items-center gap-3 px-5 py-3.5 text-sm font-mono border-b border-white/5 last:border-b-0 ${
+                  className={`mobile-menu-item w-full flex items-center gap-3 px-5 py-3.5 text-sm font-body border-b border-white/5 last:border-b-0 ${
                     isActive ? "bg-white/10 text-white" : "text-white/70"
                   }`}
                 >
@@ -306,7 +331,7 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
                 </button>
               );
             })}
-            <div className="px-5 py-3 text-white/40 text-[11px] font-mono">
+            <div className="px-5 py-3 text-white/40 text-[11px] font-body">
               Lahore, Pakistan &nbsp; {time}
             </div>
           </div>

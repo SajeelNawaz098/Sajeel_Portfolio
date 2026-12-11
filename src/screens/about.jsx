@@ -1,58 +1,105 @@
-import Reveal from "../component/Reveal";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import SectionHeader from "../component/SectionHeader";
+import { ScrollText, FadeUp, Counter } from "../component/motion";
 import aboutImg from "../assets/image.png";
 
-const principles = [
-  ["Contribute as a team", "I collaborate across projects to improve features, fix issues and support reliable delivery."],
-  ["Follow established patterns", "I work with existing codebases, APIs and interfaces to maintain consistency across platforms."],
-  ["Focus on quality", "I help troubleshoot bugs, improve functionality and support stable production applications."],
+// Facts only: each one can be checked against the projects and experience sections.
+const facts = [
+  { from: 2000, to: 2025, suffix: "", label: "Started building production software" },
+  { to: 9, suffix: "+", label: "Projects across web and mobile" },
+  { to: 1, suffix: "", label: "App published on Google Play" },
+  { to: 3, suffix: "", label: "Platforms: web, mobile and API" },
 ];
+
+const principles = [
+  ["Contribute as a team", "I work across projects to improve features, fix issues and help the team ship reliably."],
+  ["Follow established patterns", "I work inside existing codebases, APIs and interfaces and keep things consistent across platforms."],
+  ["Focus on quality", "I track down bugs, improve how things work and keep production apps stable."],
+];
+
+function Portrait() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+
+  return (
+    <figure ref={ref}>
+      <div className="relative overflow-hidden rounded-[22px] aspect-[4/5] bg-sand">
+        <motion.img
+          src={aboutImg}
+          alt="Portrait of Sajeel Nawaz"
+          loading="lazy"
+          decoding="async"
+          style={{ y, scale: 1.18 }}
+          className="absolute inset-0 w-full h-full object-cover object-top"
+        />
+        {/* <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-paper/90 backdrop-blur px-3 py-1.5 font-body text-[10px] uppercase tracking-[0.18em] text-ink">
+          <span className="w-1.5 h-1.5 rounded-full bg-green-600" aria-hidden="true" />
+          Open to work
+        </span> */}
+      </div>
+      <figcaption className="mt-4 flex justify-between font-body text-[11px] uppercase tracking-[0.16em] text-stone">
+        <span>Sajeel Nawaz</span>
+        <span>Full-Stack Developer</span>
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function About() {
   return (
-    <section id="about" className="bg-[#171717] border-t border-[#2A2A2A] font-body py-24 md:py-32">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <SectionHeader index="02" label="About" title="A developer who likes the whole picture." />
+    <section id="about" className="bg-paper text-ink font-body border-t border-ink/10 py-20 md:py-28">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        <SectionHeader index="02" label="About" title={"A developer who likes\n*the whole picture.*"} />
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
-          <Reveal variant="left" className="md:col-span-4">
-            <div className="max-w-[280px] rounded-xl overflow-hidden border border-[#2A2A2A] bg-[#111111]">
-              <img
-                src={aboutImg}
-                alt="Portrait of Sajeel Nawaz"
-                loading="lazy"
-                decoding="async"
-                className="w-full aspect-[4/5] object-cover object-top"
-              />
-            </div>
-          </Reveal>
+        <ScrollText
+          className="font-display font-medium text-[clamp(1.3rem,2.2vw,1.9rem)] leading-[1.35] tracking-[-0.015em] max-w-[900px]"
+          text="I’m Sajeel, a full-stack developer from Lahore. I build the web apps, REST APIs and mobile apps that hospitals, shops and finance teams run on every day, from the first screen to the live server."
+        />
 
-          <div className="md:col-span-8">
-            <Reveal variant="right" delay={80}>
-              <p className="text-xl sm:text-2xl font-light leading-9 text-[#F2EEE9] max-w-2xl">
-                I’m Sajeel, a full-stack developer in Lahore. I build web apps, REST APIs and mobile
-                apps with React, Node.js, MySQL and Expo.
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-14 mt-16 md:mt-20">
+          <FadeUp className="md:col-span-5 lg:col-span-4 md:sticky md:top-28 self-start">
+            <Portrait />
+          </FadeUp>
+
+          <div className="md:col-span-7 lg:col-span-7 lg:col-start-6">
+            <FadeUp>
+              <p className="text-[17px] leading-8 text-ink-soft max-w-xl">
+                I care about clean code, fast screens and interfaces that are easy to use. I work in React, Node.js,
+                MySQL and Expo, and I deliver features across the frontend, backend and database. I speak English and Urdu.
               </p>
-            </Reveal>
-            <Reveal variant="right" delay={140}>
-              <p className="text-[#A7A7A7] leading-8 mt-6 max-w-2xl">
-                I care about clean code, fast screens and interfaces that are easy to use. I’ve worked on
-                hospital, POS and finance products, from the first screen to the live server.
-              </p>
-            </Reveal>
+            </FadeUp>
 
-            <dl className="mt-12 border-t border-[#2A2A2A]">
-              {principles.map(([title, text], i) => (
-                <Reveal
-                  key={title}
-                  delay={200 + i * 70}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 border-b border-[#2A2A2A]"
+            <dl className="grid grid-cols-2 mt-12 border-t border-ink/15">
+              {facts.map((f, i) => (
+                <FadeUp
+                  key={f.label}
+                  delay={i * 0.08}
+                  className={`py-7 pr-4 border-b border-ink/15 ${i % 2 === 1 ? "pl-6 border-l" : ""}`}
                 >
-                  <dt className="sm:col-span-4 font-mono text-xs uppercase tracking-widest text-[#F2EEE9]">{title}</dt>
-                  <dd className="sm:col-span-8 text-[#A7A7A7] text-sm leading-7">{text}</dd>
-                </Reveal>
+                  <dt className="sr-only">{f.label}</dt>
+                  <dd>
+                    <span className="block font-display font-semibold text-4xl md:text-[2.75rem] tracking-[-0.03em] text-ink">
+                      <Counter from={f.from ?? 0} to={f.to} suffix={f.suffix} />
+                    </span>
+                    <span className="block text-sm text-ink-soft mt-2 max-w-[200px]">{f.label}</span>
+                  </dd>
+                </FadeUp>
               ))}
             </dl>
+
+            <ol className="mt-14">
+              {principles.map(([title, text], i) => (
+                <FadeUp as="li" key={title} delay={i * 0.08} className="grid grid-cols-12 gap-4 py-5 border-t border-ink/15 last:border-b">
+                  <span className="col-span-2 font-body text-xs text-rust pt-1">0{i + 1}</span>
+                  <div className="col-span-10">
+                    <p className="font-display font-semibold text-lg tracking-[-0.01em]">{title}</p>
+                    <p className="text-sm leading-7 text-ink-soft mt-1">{text}</p>
+                  </div>
+                </FadeUp>
+              ))}
+            </ol>
           </div>
         </div>
       </div>

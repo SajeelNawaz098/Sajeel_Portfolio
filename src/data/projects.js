@@ -14,14 +14,14 @@ export const projects = [
     problem:
       "A hospital runs on many connected jobs. HMS Care covers them in a five-portal, role-based system: reception, HR, accounts, pharmacy and administration, plus doctor and laboratory portals.",
     contribution:
-    "Contributed across the entire Hospital Management System, developing multiple portals, backend integrations, reports, dashboards and fixing deployment issues.",   
+      "Built the Radiology, Laboratory and Doctor portals and updated the existing HR and Reception portals, working across the React frontend, Express API and MySQL database.",
     features: [
-        "Multiple role-based portals for hospital staff, doctors and departments",
-        "Shared backend with API and database integrations",
-        "Public prescription lookup and PDF reports",
-        "Analytics dashboards and hospital data insights",
-        "Radiology, Laboratory, Pharmacy, HR, Accounts and Reception workflows",
-      ],
+      "PDF prescriptions and patient reports with @react-pdf/renderer: custom fonts, watermarking and structured sections",
+      "Laboratory module with role-based access, barcode sample tracking, result entry and billing integration",
+      "Unique sale-ID system (HMS-XXXXXXXX) with collision-retry handling at the database layer",
+      "Analytics dashboard components",
+      "Fixed Express routing and live-deployment issues",
+    ],
     stack: ["React", "Node.js", "Express", "MySQL", "@react-pdf/renderer"],
     links: {},
   },
@@ -33,7 +33,7 @@ export const projects = [
     problem:
       "Sales, purchases, returns and stock in one place: a POS web app and an inventory management system sharing one backend API.",
     contribution:
-      "Built the React POS Control Center and the parallel inventory system across frontend, backend and API integration, and connected the web screens to live endpoints.",
+      "Built a React-based POS application and a parallel inventory management system on a shared backend API, and connected the screens to live API endpoints.",
     features: [
       "PDF and Excel (SheetJS) export for reports",
       "Web screens wired to live API endpoints",
@@ -83,22 +83,22 @@ export const moreWork = [
   },
   {
     name: "Health Care App",
-    kind: "Web & mobile · React Native, Node.js, MySQL",
-    text: "A lightweight all-in-one hospital management app for web and mobile.",
+    kind: "Web & mobile · React Native (Expo), Node.js, Express, MySQL",
+    text: "A mini hospital management system for web and mobile. Built features across the frontend, backend and database.",
   },
   {
     name: "Teamix",
-    kind: "Frontend · Next.js, React Native",
-    text: "Task and workspace management SaaS: role-based permission UI, Stripe pricing screen and a blog section.",
+    kind: "Frontend · Next.js, React, React Native (Expo)",
+    text: "Task and project management SaaS. Built web and mobile features: role-based permission screens, a Stripe pricing screen and a blog section.",
   },
   {
     name: "E-commerce Admin Dashboard",
     kind: "Frontend · React, Node.js",
-    text: "Order management with status and delivery tracking, and product management with image uploads.",
+    text: "Admin dashboard features for order management, delivery-status tracking and product management with image uploads.",
   },
   {
     name: "Business websites",
     kind: "Frontend · React, Tailwind CSS, Vite / Next.js",
-    text: "Responsive company sites for Sea Oil Trade DMCC and Sialkot Sportswear Industries, with scroll-reveal sections and EmailJS contact forms.",
+    text: "Responsive business websites for Sea Oil Trade DMCC and Glow Corporation / Sialkot Sportswear Industries, with custom layouts and contact-form integrations.",
   },
 ];

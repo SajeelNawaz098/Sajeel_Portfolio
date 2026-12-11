@@ -1,24 +1,14 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { FaLinkedinIn, FaInstagram, FaFacebookF, FaGithub } from "react-icons/fa";
-import { HiArrowUpRight } from "react-icons/hi2";
-import Reveal from "../component/Reveal";
+import { HiArrowUpRight, HiArrowRight } from "react-icons/hi2";
+import { RevealText, FadeUp, Magnetic, RollButton } from "../component/motion";
 
 const EMAIL = "sajeelnawaz201@gmail.com";
-
-const socials = [
-  { label: "GitHub", href: "https://github.com/SajeelNawaz098", Icon: FaGithub },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/sajeel-nawaz-8394313b3/", Icon: FaLinkedinIn },
-  { label: "Instagram", href: "https://www.instagram.com/sajeelx_", Icon: FaInstagram },
-  { label: "Facebook", href: "https://www.facebook.com/mian.sajeel.988", Icon: FaFacebookF },
-];
-
-const fieldClass =
-  "w-full bg-[#111111] border border-[#2A2A2A] rounded-lg px-4 py-3 text-sm text-[#F2EEE9] placeholder:text-[#A7A7A7]/50 focus:outline-none focus:border-[#FF493D] focus:ring-1 focus:ring-[#FF493D] transition-colors";
 
 export default function Contact() {
   const formRef = useRef();
   const [status, setStatus] = useState("idle");
+  const [copied, setCopied] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,89 +23,127 @@ export default function Contact() {
     }
   };
 
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
   return (
-    <section id="contact" className="bg-[#171717] border-t border-[#2A2A2A] font-body pt-24 md:pt-32">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20">
-          <Reveal variant="left" className="lg:col-span-6">
-            <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#FF493D] mb-6">06 / Contact</p>
-            <h2 className="font-light text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.05] text-[#F2EEE9]">
-              Have a project in mind?
-            </h2>
-            <p className="text-[#A7A7A7] leading-7 mt-6 max-w-md">
-              Open to freelance work and full-time roles. Send a message and I’ll reply as soon as I can.
+    <section id="contact" className="bg-flame text-ink font-body py-20 md:py-28">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex items-center gap-4 font-body text-[11px] uppercase tracking-[0.22em] text-ink/70">
+          <span>(06)</span>
+          <span className="text-ink">Contact</span>
+          <span className="h-px flex-1 bg-ink/25" aria-hidden="true" />
+          <span className="hidden sm:inline">Open to freelance &amp; full-time</span>
+        </div>
+
+        <RevealText
+          as="h2"
+          text={"Let’s build\nsomething *together.*"}
+          accentClass="text-paper"
+          className="mt-6 font-display font-semibold text-[clamp(2.25rem,4.8vw,4rem)] leading-[1.02] tracking-[-0.03em]"
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 mt-12 md:mt-16">
+          <FadeUp className="lg:col-span-5 flex flex-col">
+            <p className="text-[17px] leading-8 text-ink/80 max-w-md">
+              Tell me what you’re building: a new product, a feature for an existing one, or an app that needs to reach the store.
+              I’ll reply as soon as I can.
             </p>
 
-            <a
-              href={`mailto:${EMAIL}`}
-              className="focus-ring mt-8 inline-flex items-center gap-2 rounded-full bg-[#FF493D] text-[#0B0B0B] font-medium px-6 py-3 hover:bg-[#F2EEE9] transition-colors break-all"
-            >
-              {EMAIL}
-              <HiArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </a>
+            <div className="mt-9 mb-14">
+              <Magnetic strength={0.4}>
+                <RollButton href={`mailto:${EMAIL}`} label="Get in touch" icon={HiArrowUpRight} />
+              </Magnetic>
+            </div>
 
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
-              {socials.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="focus-ring inline-flex items-center gap-2 text-sm text-[#A7A7A7] hover:text-[#FF493D] transition-colors"
-                  >
-                    <Icon className="w-4 h-4" aria-hidden="true" />
-                    {label}
+            <dl className="grid grid-cols-2 gap-x-6 mt-auto border-t border-ink/20 lg:mr-6">
+              <div className="col-span-2 pt-6 pb-6 border-b border-ink/20">
+                <dt className="font-body text-[11px] uppercase tracking-[0.2em] text-ink/60">Email</dt>
+                <dd className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <a href={`mailto:${EMAIL}`} className="focus-ring draw-link text-base md:text-lg font-semibold break-all">
+                    {EMAIL}
                   </a>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="focus-ring font-body text-[11px] uppercase tracking-[0.18em] text-ink/70 hover:text-ink"
+                  >
+                    <span aria-live="polite">{copied ? "✓ Copied" : "Copy"}</span>
+                  </button>
+                </dd>
+              </div>
+              <div className="pt-6">
+                <dt className="font-body text-[11px] uppercase tracking-[0.2em] text-ink/60">Based in</dt>
+                <dd className="mt-1 font-semibold">Lahore, Pakistan</dd>
+              </div>
+              <div className="pt-6">
+                <dt className="font-body text-[11px] uppercase tracking-[0.2em] text-ink/60">Timezone</dt>
+                <dd className="mt-1 font-semibold">PKT (UTC+5)</dd>
+              </div>
+            </dl>
+          </FadeUp>
 
-          <Reveal variant="right" delay={100} className="lg:col-span-6">
+          <FadeUp delay={0.1} className="lg:col-span-7">
             <form
               ref={formRef}
               onSubmit={handleSubmit}
-              className="rounded-xl border border-[#2A2A2A] bg-[#0B0B0B] p-6 sm:p-8 flex flex-col gap-5"
+              className="bg-paper rounded-[28px] p-6 sm:p-10 flex flex-col gap-8 shadow-[0_30px_70px_-40px_rgba(42,27,23,0.4)]"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <label className="flex flex-col gap-2 text-sm text-[#A7A7A7]">
-                  First name
-                  <input type="text" name="from_name" required autoComplete="given-name" className={fieldClass} />
+              <div className="flex items-center justify-between">
+                <p className="font-display font-semibold text-xl tracking-[-0.015em]">Send a message</p>
+                <span className="font-body text-[11px] uppercase tracking-[0.18em] text-stone">All fields required</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <label className="block">
+                  <span className="font-body text-[11px] uppercase tracking-[0.18em] text-stone">First name</span>
+                  <input type="text" name="from_name" required autoComplete="given-name" placeholder="Ali" className="line-field" />
                 </label>
-                <label className="flex flex-col gap-2 text-sm text-[#A7A7A7]">
-                  Last name
-                  <input type="text" name="last_name" required autoComplete="family-name" className={fieldClass} />
+                <label className="block">
+                  <span className="font-body text-[11px] uppercase tracking-[0.18em] text-stone">Last name</span>
+                  <input type="text" name="last_name" required autoComplete="family-name" placeholder="Khan" className="line-field" />
                 </label>
               </div>
-              <label className="flex flex-col gap-2 text-sm text-[#A7A7A7]">
-                Email address
-                <input type="email" name="Email" required autoComplete="email" className={fieldClass} />
+              <label className="block">
+                <span className="font-body text-[11px] uppercase tracking-[0.18em] text-stone">Email</span>
+                <input type="email" name="Email" required autoComplete="email" placeholder="you@company.com" className="line-field" />
               </label>
-              <label className="flex flex-col gap-2 text-sm text-[#A7A7A7]">
-                Message
-                <textarea name="message" required rows={5} className={`${fieldClass} resize-none`} />
+              <label className="block">
+                <span className="font-body text-[11px] uppercase tracking-[0.18em] text-stone">Project details</span>
+                <textarea
+                  name="message"
+                  required
+                  rows={4}
+                  placeholder="What are you building, and when do you need it?"
+                  className="line-field resize-none"
+                />
               </label>
 
-              <div aria-live="polite" className="min-h-[20px] text-sm">
-                {status === "success" && <p className="text-[#F2EEE9]">Message sent — I’ll get back to you soon.</p>}
-                {status === "error" && <p className="text-[#FF493D]">Something went wrong. Please try again or email me directly.</p>}
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-5">
+                <div aria-live="polite" className="text-sm min-h-[20px]">
+                  {status === "success" && <p className="text-green-700 font-medium">Message sent. I’ll get back to you soon.</p>}
+                  {status === "error" && <p className="text-rust font-medium">Something went wrong. Please email me directly.</p>}
+                </div>
+                <Magnetic strength={0.4}>
+                  <RollButton
+                    type="submit"
+                    disabled={status === "sending"}
+                    label={status === "sending" ? "Sending…" : "Send message"}
+                    icon={HiArrowRight}
+                    fill="bg-flame"
+                    arrowHover="text-ink"
+                  />
+                </Magnetic>
               </div>
-
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="focus-ring rounded-lg bg-[#F2EEE9] text-[#0B0B0B] font-medium py-3 hover:bg-[#FF493D] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                {status === "sending" ? "Sending…" : "Send message"}
-              </button>
             </form>
-          </Reveal>
+          </FadeUp>
         </div>
-
-        <footer className="mt-24 py-8 border-t border-[#2A2A2A] flex flex-col sm:flex-row gap-2 justify-between text-xs text-[#A7A7A7] font-mono">
-          <span>© {new Date().getFullYear()} Sajeel Nawaz</span>
-          <span>Lahore, Pakistan</span>
-        </footer>
       </div>
     </section>
   );
