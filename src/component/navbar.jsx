@@ -212,7 +212,7 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
       `}</style>
 
       <header className="fixed top-0 left-0 w-full z-50 px-3 sm:px-5 md:px-8 py-3 md:py-5">
-        <div className="grid grid-cols-3 items-center w-full gap-2">
+        <div className="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_auto_1fr] items-center w-full gap-3">
 
           <div className="flex justify-start">
             <div
@@ -222,7 +222,7 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
                 transition: fromLeft.transition + ", filter 0.3s",
                 cursor: "pointer",
               }}
-              className={`rounded-full transition-[background-color,padding,box-shadow] duration-300 ${pastHero ? "glass-light p-2" : ""}`}
+              className={`rounded-full transition-[background-color,padding,box-shadow] duration-300 ${pastHero ? "glass-light p-1.5 md:p-2" : ""}`}
               onMouseEnter={e => e.currentTarget.style.filter = "drop-shadow(0 0 16px rgba(255,255,255,0.28))"}
               onMouseLeave={e => e.currentTarget.style.filter = "drop-shadow(0 0 8px rgba(255,255,255,0.1))"}
             >
@@ -286,15 +286,12 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
             </nav>
           </div>
 
-          {/* Mobile-only: empty middle column keeps the logo/hamburger grid balanced */}
-          <div className="sm:hidden" />
-
           <div className="flex justify-end items-center gap-2">
-            <p style={fromRight} className={`hidden md:block text-xs lg:text-sm font-body whitespace-nowrap rounded-full transition-colors duration-300 ${pastHero ? "glass-light text-[#2A1B17] font-medium px-4 py-2.5" : "text-white/70"}`}>
+            <p style={fromRight} className={`hidden lg:block text-sm font-body whitespace-nowrap rounded-full transition-colors duration-300 ${pastHero ? "glass-light text-[#2A1B17] font-medium px-4 py-2.5" : "text-white/70"}`}>
               Lahore, Pakistan &nbsp; {time}
               <span className={`time-dot${pastHero ? " on-light" : ""}`} />
             </p>
-            <p style={fromRight} className={`hidden sm:block md:hidden text-[11px] font-body whitespace-nowrap rounded-full transition-colors duration-300 ${pastHero ? "glass-light text-[#2A1B17] font-medium px-3 py-1.5" : "text-white/70"}`}>
+            <p style={fromRight} className={`hidden sm:block lg:hidden text-xs font-body whitespace-nowrap rounded-full transition-colors duration-300 ${pastHero ? "glass-light text-[#2A1B17] font-medium px-3 py-1.5" : "text-white/70"}`}>
               {time}
               <span className={`time-dot${pastHero ? " on-light" : ""}`} />
             </p>
@@ -303,7 +300,7 @@ export default function Navbar({ activeNav, setActiveNav, time }) {
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               style={fromRight}
-              className={`hamburger-btn sm:hidden w-10 h-10 rounded-full flex items-center justify-center ${pastHero ? "glass-light text-[#2A1B17]" : "backdrop-blur-md border border-white/20 text-white/80"}`}
+              className={`hamburger-btn sm:hidden w-11 h-11 rounded-full flex items-center justify-center ${pastHero ? "glass-light text-[#2A1B17]" : "backdrop-blur-md border border-white/20 text-white/80"}`}
             >
               {menuOpen ? <HiX className="w-5 h-5" /> : <HiMenu className="w-5 h-5" />}
             </button>

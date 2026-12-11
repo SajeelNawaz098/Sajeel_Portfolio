@@ -9,7 +9,7 @@ import { EASE } from "./ease";
 export default function SectionHeader({ index, label, title, aside, tone = "light", className = "" }) {
   const dark = tone === "dark";
   return (
-    <div className={`mb-10 md:mb-14 ${className}`}>
+    <div className={`mb-8 sm:mb-10 md:mb-14 ${className}`}>
       <div className={`flex items-center gap-4 font-body text-[11px] uppercase tracking-[0.22em] ${dark ? "text-paper/60" : "text-stone"}`}>
         <span>({index})</span>
         <span className={dark ? "text-paper" : "text-ink"}>{label}</span>
@@ -25,7 +25,7 @@ export default function SectionHeader({ index, label, title, aside, tone = "ligh
       </div>
       <RevealText
         text={title}
-        className={`mt-5 font-display font-semibold text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] tracking-[-0.03em] ${dark ? "text-paper" : "text-ink"}`}
+        className={`mt-4 sm:mt-5 font-display font-semibold text-[1.85rem] sm:text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] tracking-[-0.03em] ${dark ? "text-paper" : "text-ink"}`}
       />
     </div>
   );

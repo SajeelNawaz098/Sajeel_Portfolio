@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import SectionHeader from "../component/SectionHeader";
 import { FadeUp } from "../component/motion";
 import { EASE } from "../component/ease";
+import useMediaQuery from "../component/useMediaQuery";
 
 const services = [
   {
@@ -33,11 +34,13 @@ const process = [
 ];
 
 export default function Services() {
-  const [open, setOpen] = useState(0);
+  // Desktop opens the first service; phones and tablets start with everything closed.
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const [open, setOpen] = useState(isDesktop ? 0 : -1);
 
   return (
-    <section id="services" className="bg-peach text-ink font-body py-20 md:py-28">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+    <section id="services" className="bg-peach text-ink font-body py-16 sm:py-20 md:py-28">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12">
         <SectionHeader index="05" label="Services" title={"How I can\n*help you.*"} />
 
         <ul className="border-t border-ink">
@@ -51,17 +54,17 @@ export default function Services() {
                   onClick={() => setOpen(isOpen ? -1 : i)}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  className="focus-ring group w-full grid grid-cols-12 items-center gap-4 py-6 md:py-7 text-left"
+                  className="focus-ring group w-full grid grid-cols-[auto_1fr_auto] sm:grid-cols-12 items-center gap-3 sm:gap-4 py-5 sm:py-6 md:py-7 text-left"
                 >
-                  <span className="col-span-2 md:col-span-1 font-body text-xs text-stone">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="sm:col-span-2 md:col-span-1 font-body text-xs text-stone w-6 sm:w-auto">{String(i + 1).padStart(2, "0")}</span>
                   <span
-                    className={`col-span-8 md:col-span-9 font-display font-semibold text-[clamp(1.5rem,2.8vw,2.3rem)] leading-tight tracking-[-0.02em] transition-colors duration-300 ${
+                    className={`sm:col-span-8 md:col-span-9 font-display font-semibold text-[1.35rem] sm:text-[clamp(1.5rem,2.8vw,2.3rem)] leading-tight tracking-[-0.02em] transition-colors duration-300 ${
                       isOpen ? "text-rust" : "group-hover:text-rust"
                     }`}
                   >
                     {s.title}
                   </span>
-                  <span className="col-span-2 flex justify-end">
+                  <span className="sm:col-span-2 flex justify-end">
                     <span
                       className={`relative flex items-center justify-center w-10 h-10 md:w-11 md:h-11 rounded-full border transition-colors duration-300 ${
                         isOpen ? "bg-ink border-ink text-paper" : "border-ink/30 group-hover:border-ink"
@@ -85,8 +88,8 @@ export default function Services() {
                       transition={{ duration: 0.55, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <div className="grid grid-cols-12 gap-4 pb-10">
-                        <p className="col-span-12 md:col-span-5 md:col-start-2 text-[17px] leading-8 text-ink-soft">{s.text}</p>
+                      <div className="grid grid-cols-12 gap-4 pb-8 sm:pb-10 pl-9 sm:pl-0">
+                        <p className="col-span-12 md:col-span-5 md:col-start-2 text-[15px] leading-7 sm:text-[17px] sm:leading-8 text-ink-soft">{s.text}</p>
                         <ul className="col-span-12 md:col-span-4 md:col-start-8 space-y-2.5">
                           {s.deliver.map((d) => (
                             <li key={d} className="flex gap-3 text-[15px]">
@@ -105,12 +108,31 @@ export default function Services() {
           })}
         </ul>
 
-        <div className="mt-20 md:mt-24">
-          <FadeUp className="flex items-end justify-between gap-6 mb-10">
+        <div className="mt-16 md:mt-24">
+          <FadeUp className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-6 mb-8 sm:mb-10">
             <h3 className="font-display font-semibold text-2xl md:text-3xl tracking-[-0.02em]">How I work</h3>
             <span className="font-body text-[11px] uppercase tracking-[0.2em] text-stone">From first call to launch</span>
           </FadeUp>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+          {/* Phone: vertical timeline */}
+          <ol className="sm:hidden relative">
+            {process.map(([title, text], i) => (
+              <FadeUp as="li" key={title} delay={i * 0.08} y={16} className="relative flex gap-4 pb-7 last:pb-0">
+                {i < process.length - 1 && (
+                  <span className="absolute left-[19px] top-10 bottom-0 w-px bg-ink/20" aria-hidden="true" />
+                )}
+                <span className="relative z-10 grid place-items-center w-10 h-10 shrink-0 rounded-full bg-ink text-paper font-display font-semibold text-sm">
+                  0{i + 1}
+                </span>
+                <div className="pt-1.5">
+                  <p className="font-display font-semibold text-lg leading-tight tracking-[-0.015em]">{title}</p>
+                  <p className="text-[14px] leading-6 text-ink-soft mt-1.5">{text}</p>
+                </div>
+              </FadeUp>
+            ))}
+          </ol>
+
+          {/* Tablet and desktop: columns */}
+          <ol className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
             {process.map(([title, text], i) => (
               <FadeUp as="li" key={title} delay={i * 0.1}>
                 <motion.span
@@ -121,9 +143,9 @@ export default function Services() {
                   transition={{ duration: 1, ease: EASE, delay: 0.2 + i * 0.15 }}
                   aria-hidden="true"
                 />
-                <p className="font-display font-semibold text-4xl tracking-[-0.03em] text-outline mt-5">0{i + 1}</p>
-                <p className="font-display font-semibold text-xl tracking-[-0.015em] mt-3">{title}</p>
-                <p className="text-[15px] leading-7 text-ink-soft mt-2">{text}</p>
+                <p className="font-display font-semibold text-3xl sm:text-4xl tracking-[-0.03em] text-outline mt-4 sm:mt-5">0{i + 1}</p>
+                <p className="font-display font-semibold text-lg sm:text-xl tracking-[-0.015em] mt-2 sm:mt-3">{title}</p>
+                <p className="text-[14px] leading-6 sm:text-[15px] sm:leading-7 text-ink-soft mt-1.5 sm:mt-2">{text}</p>
               </FadeUp>
             ))}
           </ol>

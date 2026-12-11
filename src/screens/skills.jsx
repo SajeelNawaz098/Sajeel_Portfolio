@@ -56,13 +56,13 @@ function MarqueeRow({ words, muted }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="bg-paper text-ink font-body py-20 md:py-28 overflow-hidden">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+    <section id="skills" className="bg-paper text-ink font-body py-16 sm:py-20 md:py-28 overflow-hidden">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12">
         <SectionHeader index="04" label="Skills" title={"What I\n*work with.*"} />
       </div>
 
       <div
-        className="py-6 md:py-8 border-y border-ink/10 space-y-2 md:space-y-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        className="py-4 sm:py-6 md:py-8 border-y border-ink/10 space-y-1 sm:space-y-2 md:space-y-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
         aria-hidden="true"
       >
         <Marquee baseVelocity={-1.2}>
@@ -73,15 +73,36 @@ export default function Skills() {
         </Marquee>
       </div>
 
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 mt-16">
+      {/* Phone: each group as a wrap of compact tags */}
+      <div className="sm:hidden px-4 mt-10 space-y-7">
+        {groups.map((g, gi) => (
+          <FadeUp key={g.title} delay={gi * 0.05} y={16}>
+            <h3 className="flex items-baseline justify-between border-b border-ink pb-2.5 font-body text-[11px] uppercase tracking-[0.2em]">
+              {g.title}
+              <span className="text-stone">({String(g.items.length).padStart(2, "0")})</span>
+            </h3>
+            <ul className="flex flex-wrap gap-2 mt-3.5">
+              {g.items.map(([name, Icon]) => (
+                <li key={name} className="inline-flex items-center gap-2 rounded-full bg-sand/80 ring-1 ring-ink/5 px-3 py-1.5 text-[13px]">
+                  <Icon className="w-3.5 h-3.5 text-stone" aria-hidden="true" />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </FadeUp>
+        ))}
+      </div>
+
+      {/* Tablet and up: grouped lists */}
+      <div className="hidden sm:block max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 mt-16">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-14">
           {groups.map((g, gi) => (
-            <FadeUp key={g.title} delay={gi * 0.07}>
+            <FadeUp key={g.title} delay={gi * 0.07} className={gi === groups.length - 1 ? "col-span-2 md:col-span-1" : ""}>
               <h3 className="flex items-baseline justify-between border-b border-ink pb-3 font-body text-[11px] uppercase tracking-[0.2em]">
                 {g.title}
                 <span className="text-stone">({String(g.items.length).padStart(2, "0")})</span>
               </h3>
-              <ul>
+              <ul className={gi === groups.length - 1 ? "grid grid-cols-2 md:grid-cols-1 gap-x-8" : ""}>
                 {g.items.map(([name, Icon]) => (
                   <li
                     key={name}

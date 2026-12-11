@@ -27,8 +27,76 @@ const heading = "font-body text-[11px] uppercase tracking-[0.2em] text-stone mb-
 export default function Footer({ time }) {
   return (
     <footer className="bg-sand text-ink font-body">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 md:pt-20 pb-8">
-        <FadeUp className="grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-12 pb-14 border-b border-ink/10">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 sm:pt-16 md:pt-20 pb-8">
+        {/* Phone footer */}
+        <FadeUp className="sm:hidden">
+          <div className="flex items-center gap-3">
+            <img src={darkLogo} alt="" className="w-9 h-9 object-contain" />
+            <div>
+              <p className="font-display font-semibold text-lg leading-tight">Sajeel Nawaz</p>
+              <p className="text-sm text-ink-soft">Full-stack developer</p>
+            </div>
+          </div>
+          <p className="text-[14px] leading-6 text-ink-soft mt-4">
+            I build web apps, REST APIs and mobile apps with React, Node.js, MySQL and React Native.
+          </p>
+          <span className="inline-flex items-center gap-2 mt-4 rounded-full bg-paper border border-ink/10 px-3 py-1.5 text-xs font-medium">
+            <span className="relative flex w-2 h-2" aria-hidden="true">
+              <span className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-60" />
+              <span className="relative w-2 h-2 rounded-full bg-green-600" />
+            </span>
+            Available for new projects
+          </span>
+
+          <div className="flex items-center gap-2.5 mt-7">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="focus-ring flex-1 inline-flex items-center justify-between rounded-full bg-ink text-paper pl-5 pr-1.5 py-1.5 text-[14px] font-semibold"
+            >
+              Email me
+              <span className="grid place-items-center w-9 h-9 rounded-full bg-flame text-ink" aria-hidden="true">
+                <HiArrowUpRight className="w-4 h-4" />
+              </span>
+            </a>
+          </div>
+          <ul className="flex items-center gap-2.5 mt-4" aria-label="Social links">
+            {socials.map(([label, href, Icon]) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="focus-ring grid place-items-center w-11 h-11 rounded-full bg-paper border border-ink/10 text-ink-soft"
+                >
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <nav aria-label="Footer" className="mt-8">
+            <p className={heading}>Menu</p>
+            <ul className="grid grid-cols-3 gap-y-3 text-[14px]">
+              {nav.map(([id, label]) => (
+                <li key={id}>
+                  <button type="button" onClick={() => scrollToId(id)} className="focus-ring">
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </FadeUp>
+
+        <div className="sm:hidden flex items-center justify-between gap-3 mt-8 pt-5 border-t border-ink/10 text-xs text-stone">
+          <span>Lahore, Pakistan</span>
+          <span>{time} PKT</span>
+        </div>
+        <p className="sm:hidden text-xs text-stone mt-2">© {new Date().getFullYear()} Sajeel Nawaz. Designed and built in Lahore.</p>
+
+        {/* Tablet and desktop footer */}
+        <FadeUp className="hidden sm:grid grid-cols-2 md:grid-cols-12 gap-x-6 sm:gap-x-8 gap-y-10 sm:gap-y-12 pb-10 sm:pb-14 border-b border-ink/10">
           <div className="col-span-2 md:col-span-5">
             <div className="flex items-center gap-3">
               <img src={darkLogo} alt="" className="w-9 h-9 object-contain" />
@@ -92,7 +160,7 @@ export default function Footer({ time }) {
           </div>
         </FadeUp>
 
-        <div className="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-5 pt-7">
+        <div className="hidden sm:flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-5 pt-7">
           <p className="text-xs text-stone">© {new Date().getFullYear()} Sajeel Nawaz. Designed and built in Lahore.</p>
           {/* <Magnetic strength={0.35}>
             <button

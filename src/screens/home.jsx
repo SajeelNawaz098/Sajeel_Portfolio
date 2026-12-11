@@ -214,8 +214,8 @@ export default function Home() {
       >
         <audio ref={audioRef} src={music} loop preload="auto" />
 
-        <main className="relative z-10 flex-1 flex items-start justify-between px-4 sm:px-6 md:px-8 pt-28 sm:pt-24 pb-10">
-          <div className="flex flex-col gap-5 sm:gap-6 md:gap-7 mt-16 sm:mt-24 lg:mt-32 max-w-xl w-full lg:w-auto">
+        <main className="relative z-10 flex-1 flex items-center lg:items-start justify-between px-4 sm:px-6 md:px-8 pt-24 pb-8 lg:pb-10">
+          <div className="flex flex-col gap-5 sm:gap-6 md:gap-7 lg:mt-32 max-w-xl w-full lg:w-auto">
 
             <p style={entrance(0.05)} className="flex items-center gap-2 text-white/60 text-xs sm:text-sm tracking-widest">
               <span className="w-1.5 h-1.5 rounded-full bg-white/60 inline-block"

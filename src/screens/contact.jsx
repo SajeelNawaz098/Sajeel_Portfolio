@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { HiArrowUpRight, HiArrowRight } from "react-icons/hi2";
+import { HiArrowUpRight, HiArrowRight, HiOutlineEnvelope, HiOutlineMapPin, HiOutlineClock, HiOutlineDocumentDuplicate, HiCheck } from "react-icons/hi2";
 import { RevealText, FadeUp, Magnetic, RollButton } from "../component/motion";
 
 const EMAIL = "sajeelnawaz201@gmail.com";
@@ -34,8 +34,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-flame text-ink font-body py-20 md:py-28">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+    <section id="contact" className="bg-flame text-ink font-body py-16 sm:py-20 md:py-28">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="flex items-center gap-4 font-body text-[11px] uppercase tracking-[0.22em] text-ink/70">
           <span>(06)</span>
           <span className="text-ink">Contact</span>
@@ -50,20 +50,45 @@ export default function Contact() {
           className="mt-6 font-display font-semibold text-[clamp(2.25rem,4.8vw,4rem)] leading-[1.02] tracking-[-0.03em]"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 mt-12 md:mt-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-12 mt-8 sm:mt-12 md:mt-16">
           <FadeUp className="lg:col-span-5 flex flex-col">
-            <p className="text-[17px] leading-8 text-ink/80 max-w-md">
+            <p className="text-[15px] leading-7 sm:text-[17px] sm:leading-8 text-ink/80 max-w-md">
               Tell me what you’re building: a new product, a feature for an existing one, or an app that needs to reach the store.
               I’ll reply as soon as I can.
             </p>
 
-            <div className="mt-9 mb-14">
-              <Magnetic strength={0.4}>
-                <RollButton href={`mailto:${EMAIL}`} label="Get in touch" icon={HiArrowUpRight} />
+            <div className="mt-6 sm:mt-9 sm:mb-14">
+              <Magnetic strength={0.4} className="max-sm:block">
+                <RollButton href={`mailto:${EMAIL}`} label="Get in touch" icon={HiArrowUpRight} className="max-sm:w-full max-sm:justify-between" />
               </Magnetic>
             </div>
 
-            <dl className="grid grid-cols-2 gap-x-6 mt-auto border-t border-ink/20 lg:mr-6">
+            {/* Phone: contact details as one compact card */}
+            <ul className="sm:hidden mt-5 rounded-2xl bg-ink/[0.07] ring-1 ring-ink/10 divide-y divide-ink/10">
+              <li className="flex items-center gap-3 px-4 py-3.5">
+                <HiOutlineEnvelope className="w-[18px] h-[18px] shrink-0 text-ink/70" aria-hidden="true" />
+                <a href={`mailto:${EMAIL}`} className="focus-ring flex-1 min-w-0 truncate text-[14px] font-semibold">{EMAIL}</a>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  aria-label="Copy email address"
+                  className="focus-ring shrink-0 inline-flex items-center gap-1 rounded-full bg-paper/80 px-2.5 py-1 text-[11px] font-semibold"
+                >
+                  {copied ? <HiCheck className="w-3.5 h-3.5" aria-hidden="true" /> : <HiOutlineDocumentDuplicate className="w-3.5 h-3.5" aria-hidden="true" />}
+                  <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+                </button>
+              </li>
+              <li className="flex items-center gap-3 px-4 py-3.5 text-[14px]">
+                <HiOutlineMapPin className="w-[18px] h-[18px] shrink-0 text-ink/70" aria-hidden="true" />
+                <span className="flex-1">Lahore, Pakistan</span>
+              </li>
+              <li className="flex items-center gap-3 px-4 py-3.5 text-[14px]">
+                <HiOutlineClock className="w-[18px] h-[18px] shrink-0 text-ink/70" aria-hidden="true" />
+                <span className="flex-1">PKT (UTC+5)</span>
+              </li>
+            </ul>
+
+            <dl className="hidden sm:grid grid-cols-2 gap-x-6 mt-auto border-t border-ink/20 lg:mr-6">
               <div className="col-span-2 pt-6 pb-6 border-b border-ink/20">
                 <dt className="font-body text-[11px] uppercase tracking-[0.2em] text-ink/60">Email</dt>
                 <dd className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -94,13 +119,13 @@ export default function Contact() {
             <form
               ref={formRef}
               onSubmit={handleSubmit}
-              className="bg-paper rounded-[28px] p-6 sm:p-10 flex flex-col gap-8 shadow-[0_30px_70px_-40px_rgba(42,27,23,0.4)]"
+              className="bg-paper rounded-[22px] sm:rounded-[28px] p-5 sm:p-10 flex flex-col gap-7 sm:gap-8 shadow-[0_30px_70px_-40px_rgba(42,27,23,0.4)]"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <p className="font-display font-semibold text-xl tracking-[-0.015em]">Send a message</p>
                 <span className="font-body text-[11px] uppercase tracking-[0.18em] text-stone">All fields required</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div className="grid grid-cols-2 gap-4 sm:gap-8">
                 <label className="block">
                   <span className="font-body text-[11px] uppercase tracking-[0.18em] text-stone">First name</span>
                   <input type="text" name="from_name" required autoComplete="given-name" placeholder="Ali" className="line-field" />
@@ -125,13 +150,14 @@ export default function Contact() {
                 />
               </label>
 
-              <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-5">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 sm:gap-5">
                 <div aria-live="polite" className="text-sm min-h-[20px]">
                   {status === "success" && <p className="text-green-700 font-medium">Message sent. I’ll get back to you soon.</p>}
                   {status === "error" && <p className="text-rust font-medium">Something went wrong. Please email me directly.</p>}
                 </div>
-                <Magnetic strength={0.4}>
+                <Magnetic strength={0.4} className="max-sm:block">
                   <RollButton
+                    className="max-sm:w-full max-sm:justify-between"
                     type="submit"
                     disabled={status === "sending"}
                     label={status === "sending" ? "Sending…" : "Send message"}
